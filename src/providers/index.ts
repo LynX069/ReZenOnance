@@ -69,7 +69,10 @@ export function createProvider(config: Config): RacingProvider | QobuzProvider {
       { id: 'qobuz', name: 'Direct Qobuz Pool', type: 'built-in', baseUrl: 'https://www.qobuz.com', provider: new DirectQobuzProvider(config), enabled: true },
       { id: 'tidal', name: 'Direct Tidal Pool', type: 'built-in', baseUrl: 'https://listen.tidal.com', provider: new DirectTidalProvider(config), enabled: true },
       { id: 'arcod', name: 'Arcod Lossless Source', type: 'built-in', baseUrl: config.instableBaseUrl ?? 'https://arcod.xyz', provider: new InstableProvider(config), enabled: true },
-      { id: 'monochrome', name: 'Monochrome Lossless Core', type: 'built-in', baseUrl: config.monochromeBaseUrl ?? 'https://tracks.monochrome.st', provider: new MonochromeProvider(config), enabled: true },
+      // Monochrome currently requires an upstream session for /track streams
+      // (search works, but streams return 401 SESSION_REQUIRED). Keep it out of
+      // the default racing pool so search resolves to a streamable source.
+      { id: 'monochrome', name: 'Monochrome Lossless Core', type: 'built-in', baseUrl: config.monochromeBaseUrl ?? 'https://tracks.monochrome.st', provider: new MonochromeProvider(config), enabled: false },
     ]);
   }
   if (config.provider === 'http') return new HttpQobuzProvider(config);

@@ -754,9 +754,12 @@
       })
       .then(function (r) { return r.json(); })
       .then(function (res) {
-        if (res && res.addon && res.addon.addon_slug) {
-          setPersonalGateway(res.addon.addon_slug);
+        var slug = res && (res.slug || (res.addon && (res.addon.slug || res.addon.addon_slug)));
+        if (slug) {
+          setPersonalGateway(slug);
           showToast('Guest gateway minted');
+        } else {
+          showToast((res && res.error) || 'Could not mint guest gateway');
         }
       })
       .catch(function () {
@@ -774,8 +777,9 @@
     })
       .then(function (r) { return r.json(); })
       .then(function (res) {
-        if (res && res.addon && res.addon.addon_slug) {
-          setPersonalGateway(res.addon.addon_slug);
+        var slug = res && (res.slug || (res.addon && (res.addon.slug || res.addon.addon_slug)));
+        if (slug) {
+          setPersonalGateway(slug);
           showToast('Personal gateway active');
         } else {
           showToast(res.error || 'Claim failed');

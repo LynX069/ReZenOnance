@@ -1,6 +1,10 @@
 # ReZenOnance
 
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/LynX069/ReZenOnance)
+
 > **Universal Studio-Grade Lossless Music Aggregator & Addon Gateway**
+
+> **One-click self-host:** Click **Deploy to Render** above to spin up your own free private LastWave-compatible lossless gateway (`render.yaml` blueprint). After the first deploy, open your live URL, click **Instant Access (Skip Login)**, and copy your personal manifest link (`/u/<your-slug>/manifest.json`) into LastWave under **Settings → Provider Modules**. On Render's free tier the service sleeps after 15 minutes of inactivity, so the first track can take 20–30 seconds to wake it.
 
 **ReZenOnance** aggregates verified high-resolution FLAC streams (up to **24-bit / 192 kHz**) into a unified, high-performance lossless music addon compatible with **Mochy**, **Metrofuse**, **EchoMusic**, and custom players. It operates in a dual-distribution architecture:
 
